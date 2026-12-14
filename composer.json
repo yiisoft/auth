@@ -40,11 +40,11 @@
         "infection/infection": "^0.29.8 || ^0.35.8",
         "jetbrains/phpstorm-attributes": "^1.2",
         "nyholm/psr7": "^1.8.2",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^10.5.60",
         "rector/rector": "^2.3.0",
         "shipmonk/composer-dependency-analyser": "^1.8.4",
         "spatie/phpunit-watcher": "^1.24.4",
-        "vimeo/psalm": "^5.26.1 || ^6.16.1",
         "yiisoft/yii-debug": "dev-master"
     },
     "autoload": {
@@ -66,12 +66,13 @@
         }
     },
     "scripts": {
-        "test": "phpunit",
-        "test-watch": "phpunit-watcher watch",
         "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
+        "phpstan": "phpstan",
+        "psalm": "psalm --no-cache",
         "rector": "rector",
-        "psalm": "psalm --no-cache"
+        "test": "phpunit",
+        "test-watch": "phpunit-watcher watch"
     },
     "config": {
         "sort-packages": true,

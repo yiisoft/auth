@@ -13,14 +13,13 @@ use Yiisoft\Http\Header;
  *
  * @see https://tools.ietf.org/html/rfc6750
  *
- * @psalm-suppress DeprecatedInterface
  */
 final class HttpBearer extends HttpHeader implements AuthenticatorWithChallengeInterface
 {
     protected string $headerName = Header::AUTHORIZATION;
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     protected string $pattern = '/^Bearer\s+(.*?)$/';
 

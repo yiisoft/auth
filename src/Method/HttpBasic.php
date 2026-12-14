@@ -29,9 +29,8 @@ use function count;
  * RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
  * ```
  *
- * @psalm-suppress DeprecatedInterface
  *
- * @psalm-type TAuthenticationCallback = callable(?string, ?string, IdentityWithTokenRepositoryInterface): (?IdentityInterface)
+ * @phpstan-type TAuthenticationCallback = callable(?string, ?string, IdentityWithTokenRepositoryInterface): (?IdentityInterface)
  */
 final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWithChallengeInterface
 {
@@ -39,8 +38,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     private ?string $tokenType = null;
 
     /**
-     * @var callable|null
-     * @psalm-var TAuthenticationCallback|null
+     * @var TAuthenticationCallback|null
      */
     private $authenticationCallback;
 
@@ -87,7 +85,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
      * The {@see IdentityWithTokenRepositoryInterface::findIdentityByToken()}
      * method will be called to authenticate an identity.
      *
-     * @psalm-param TAuthenticationCallback $authenticationCallback
+     * @param TAuthenticationCallback $authenticationCallback
      */
     public function withAuthenticationCallback(callable $authenticationCallback): self
     {
@@ -99,9 +97,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     /**
      * @param string $realm The HTTP authentication realm.
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withRealm(string $realm): self
     {
@@ -113,9 +109,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     /**
      * @param string|null $type Identity token type
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withTokenType(?string $type): self
     {
@@ -129,7 +123,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
      *
      * @return array ['username', 'password'] array.
      *
-     * @psalm-return array{0: ?string, 1: ?string}
+     * @return array{0: ?string, 1: ?string}
      */
     private function getAuthenticationCredentials(ServerRequestInterface $request): array
     {
@@ -178,7 +172,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     }
 
     /**
-     * @psalm-return array{0: ?string, 1?: ?string}
+     * @return array{0: ?string, 1?: ?string}
      */
     private function extractCredentialsFromHeader(#[SensitiveParameter] string $authToken): array
     {

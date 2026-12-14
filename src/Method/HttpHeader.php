@@ -21,7 +21,6 @@ use function reset;
  * {@see IdentityWithTokenRepositoryInterface::findIdentityByToken()}
  * and passes the value of the `X-Api-Key` header. This implementation is used mainly for authenticating API clients.
  *
- * @psalm-suppress DeprecatedInterface
  */
 class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterface
 {
@@ -29,7 +28,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
 
     /**
      * @var string A pattern to use to extract the HTTP authentication value.
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     protected string $pattern = '/(.*)/';
     private ?string $tokenType = null;
@@ -58,9 +57,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
     /**
      * @param string $name The HTTP header name.
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withHeaderName(string $name): self
     {
@@ -72,9 +69,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
     /**
      * @param string|null $type Identity token type
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withTokenType(?string $type): self
     {
@@ -88,8 +83,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
      *
      * @return self
      *
-     * @psalm-param non-empty-string $pattern
-     * @psalm-immutable
+     * @param non-empty-string $pattern
      */
     public function withPattern(#[Language('RegExp')] string $pattern): self
     {

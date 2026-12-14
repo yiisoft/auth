@@ -10,7 +10,6 @@ use Yiisoft\Auth\AuthenticationMethodInterface;
 use Yiisoft\Auth\IdentityInterface;
 
 /**
- * @psalm-suppress DeprecatedInterface
  */
 final class AuthenticationMethodInterfaceProxy implements AuthenticationMethodInterface
 {

@@ -16,7 +16,6 @@ use Yiisoft\Auth\IdentityWithTokenRepositoryInterface;
  *
  * @see https://tools.ietf.org/html/rfc6265
  *
- * @psalm-suppress DeprecatedInterface
  */
 final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorInterface
 {
@@ -48,7 +47,6 @@ final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorIn
     }
 
     /**
-     * @psalm-immutable
      */
     public function withCookieName(string $cookieName): self
     {
@@ -58,7 +56,6 @@ final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorIn
     }
 
     /**
-     * @psalm-immutable
      */
     public function withTokenType(?string $type): self
     {

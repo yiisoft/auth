@@ -16,7 +16,6 @@ use function is_string;
 /**
  * QueryParameter supports the authentication based on the access token passed through a query parameter.
  *
- * @psalm-suppress DeprecatedInterface
  */
 final class QueryParameter implements AuthenticationMethodInterface, AuthenticatorInterface
 {
@@ -47,9 +46,7 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
     /**
      * @param string $name The parameter name for passing the access token.
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withParameterName(string $name): self
     {
@@ -61,9 +58,7 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
     /**
      * @param string|null $type Identity token type
      *
-     * @return $this
      *
-     * @psalm-immutable
      */
     public function withTokenType(?string $type): self
     {
