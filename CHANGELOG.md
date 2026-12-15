@@ -4,6 +4,7 @@
 
 - Enh #136: Add PHP 8.6 support (@dyaskur)
 - Chg #135: Replace Psalm with PHPStan (@dyaskur)
+- Chg #135: Replace Psalm with PHPStan (@dyaskur, @vjik)
 
 ## 3.3.1 August 11, 2026
 

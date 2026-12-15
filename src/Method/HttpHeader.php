@@ -20,15 +20,13 @@ use function reset;
  * The default implementation of HttpHeader uses the
  * {@see IdentityWithTokenRepositoryInterface::findIdentityByToken()}
  * and passes the value of the `X-Api-Key` header. This implementation is used mainly for authenticating API clients.
- *
  */
 class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterface
 {
     protected string $headerName = 'X-Api-Key';
 
     /**
-     * @var string A pattern to use to extract the HTTP authentication value.
-     * @var non-empty-string
+     * @var non-empty-string A pattern to use to extract the HTTP authentication value.
      */
     protected string $pattern = '/(.*)/';
     private ?string $tokenType = null;
@@ -57,7 +55,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
     /**
      * @param string $name The HTTP header name.
      *
-     *
+     * @return static
      */
     public function withHeaderName(string $name): self
     {
@@ -69,7 +67,7 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
     /**
      * @param string|null $type Identity token type
      *
-     *
+     * @return static
      */
     public function withTokenType(?string $type): self
     {
@@ -79,11 +77,9 @@ class HttpHeader implements AuthenticationMethodInterface, AuthenticatorInterfac
     }
 
     /**
-     * @param string $pattern A pattern to use to extract the HTTP authentication value.
+     * @param non-empty-string $pattern A pattern to use to extract the HTTP authentication value.
      *
-     * @return self
-     *
-     * @param non-empty-string $pattern
+     * @return static
      */
     public function withPattern(#[Language('RegExp')] string $pattern): self
     {

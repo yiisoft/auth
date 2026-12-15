@@ -10,6 +10,7 @@ use Yiisoft\Auth\AuthenticationMethodInterface;
 use Yiisoft\Auth\IdentityInterface;
 
 /**
+ * Decorates an authentication method and collects the authenticated identity.
  */
 final class AuthenticationMethodInterfaceProxy implements AuthenticationMethodInterface
 {

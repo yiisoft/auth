@@ -15,7 +15,6 @@ use function is_string;
 
 /**
  * QueryParameter supports the authentication based on the access token passed through a query parameter.
- *
  */
 final class QueryParameter implements AuthenticationMethodInterface, AuthenticatorInterface
 {
@@ -46,7 +45,7 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
     /**
      * @param string $name The parameter name for passing the access token.
      *
-     *
+     * @return static
      */
     public function withParameterName(string $name): self
     {
@@ -58,7 +57,7 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
     /**
      * @param string|null $type Identity token type
      *
-     *
+     * @return static
      */
     public function withTokenType(?string $type): self
     {

@@ -15,7 +15,6 @@ use Yiisoft\Auth\IdentityWithTokenRepositoryInterface;
  * HTTP cookie authentication method.
  *
  * @see https://tools.ietf.org/html/rfc6265
- *
  */
 final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorInterface
 {
@@ -47,6 +46,7 @@ final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorIn
     }
 
     /**
+     * @return static
      */
     public function withCookieName(string $cookieName): self
     {
@@ -56,6 +56,7 @@ final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorIn
     }
 
     /**
+     * @return static
      */
     public function withTokenType(?string $type): self
     {

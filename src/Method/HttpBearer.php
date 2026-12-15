@@ -12,7 +12,6 @@ use Yiisoft\Http\Header;
  * Authentication method based on HTTP Bearer token.
  *
  * @see https://tools.ietf.org/html/rfc6750
- *
  */
 final class HttpBearer extends HttpHeader implements AuthenticatorWithChallengeInterface
 {
@@ -32,6 +31,8 @@ final class HttpBearer extends HttpHeader implements AuthenticatorWithChallengeI
 
     /**
      * @param string $realm The HTTP authentication realm.
+     *
+     * @return static
      */
     public function withRealm(string $realm): self
     {

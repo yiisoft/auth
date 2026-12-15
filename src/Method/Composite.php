@@ -14,7 +14,6 @@ use RuntimeException;
 
 /**
  * Composite allows multiple authentication methods at the same time.
- *
  */
 final class Composite implements AuthenticationMethodInterface, AuthenticatorWithChallengeInterface
 {
@@ -28,7 +27,8 @@ final class Composite implements AuthenticationMethodInterface, AuthenticatorWit
     public function authenticate(ServerRequestInterface $request): ?IdentityInterface
     {
         foreach ($this->methods as $method) {
-            if (!$method instanceof AuthenticatorInterface) {
+            // Runtime validation of the constructor input; the type is only guaranteed by the PHPDoc.
+            if (!$method instanceof AuthenticatorInterface) { // @phpstan-ignore instanceof.alwaysTrue
                 throw new RuntimeException('Authentication method must be an instance of ' . AuthenticatorInterface::class . '.');
             }
 
