@@ -15,8 +15,14 @@ final class IdentityCollector implements SummaryCollectorInterface
 {
     use CollectorTrait;
 
+    /**
+     * @var list<array{id: string|null, class: class-string<IdentityInterface>}>
+     */
     private array $identities = [];
 
+    /**
+     * @return list<array{id: string|null, class: class-string<IdentityInterface>}>
+     */
     public function getCollected(): array
     {
         if (!$this->isActive()) {
@@ -41,6 +47,9 @@ final class IdentityCollector implements SummaryCollectorInterface
         ];
     }
 
+    /**
+     * @return array{lastId: string|null, total: int}|array{}
+     */
     public function getSummary(): array
     {
         if (!$this->isActive()) {
