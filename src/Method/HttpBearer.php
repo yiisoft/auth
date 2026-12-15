@@ -31,8 +31,10 @@ final class HttpBearer extends HttpHeader implements AuthenticatorWithChallengeI
 
     /**
      * @param string $realm The HTTP authentication realm.
+     *
+     * @return static
      */
-    public function withRealm(string $realm): static
+    public function withRealm(string $realm): self
     {
         $new = clone $this;
         $new->realm = $realm;

@@ -83,8 +83,10 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
      * while the password information will be ignored.
      * The {@see IdentityWithTokenRepositoryInterface::findIdentityByToken()}
      * method will be called to authenticate an identity.
+     *
+     * @return static
      */
-    public function withAuthenticationCallback(callable $authenticationCallback): static
+    public function withAuthenticationCallback(callable $authenticationCallback): self
     {
         $new = clone $this;
         $new->authenticationCallback = $authenticationCallback;
@@ -93,8 +95,10 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
 
     /**
      * @param string $realm The HTTP authentication realm.
+     *
+     * @return static
      */
-    public function withRealm(string $realm): static
+    public function withRealm(string $realm): self
     {
         $new = clone $this;
         $new->realm = $realm;
@@ -103,8 +107,10 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
 
     /**
      * @param string|null $type Identity token type
+     *
+     * @return static
      */
-    public function withTokenType(?string $type): static
+    public function withTokenType(?string $type): self
     {
         $new = clone $this;
         $new->tokenType = $type;

@@ -44,8 +44,10 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
 
     /**
      * @param string $name The parameter name for passing the access token.
+     *
+     * @return static
      */
-    public function withParameterName(string $name): static
+    public function withParameterName(string $name): self
     {
         $new = clone $this;
         $new->parameterName = $name;
@@ -54,8 +56,10 @@ final class QueryParameter implements AuthenticationMethodInterface, Authenticat
 
     /**
      * @param string|null $type Identity token type
+     *
+     * @return static
      */
-    public function withTokenType(?string $type): static
+    public function withTokenType(?string $type): self
     {
         $new = clone $this;
         $new->tokenType = $type;

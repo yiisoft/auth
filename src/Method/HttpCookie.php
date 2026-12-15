@@ -45,14 +45,20 @@ final class HttpCookie implements AuthenticationMethodInterface, AuthenticatorIn
         return $response;
     }
 
-    public function withCookieName(string $cookieName): static
+    /**
+     * @return static
+     */
+    public function withCookieName(string $cookieName): self
     {
         $new = clone $this;
         $new->cookieName = $cookieName;
         return $new;
     }
 
-    public function withTokenType(?string $type): static
+    /**
+     * @return static
+     */
+    public function withTokenType(?string $type): self
     {
         $new = clone $this;
         $new->tokenType = $type;
