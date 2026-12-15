@@ -3,7 +3,6 @@
 ## 3.3.2 under development
 
 - Chg #135: Replace Psalm with PHPStan (@dyaskur)
-- Enh #135: Use `static` instead of `self` as the return type of `with*()` methods in final classes (@vjik)
 
 ## 3.3.1 August 11, 2026
 
