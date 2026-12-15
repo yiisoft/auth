@@ -29,7 +29,6 @@ use function count;
  * RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
  * ```
  *
- *
  * @phpstan-type TAuthenticationCallback = callable(?string, ?string, IdentityWithTokenRepositoryInterface): (?IdentityInterface)
  */
 final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWithChallengeInterface
@@ -65,8 +64,8 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     }
 
     /**
-     * @param callable $authenticationCallback A PHP callable that will authenticate the user with the HTTP basic
-     * authentication information. The callable should have the following signature:
+     * @param TAuthenticationCallback $authenticationCallback A PHP callable that will authenticate the user with the HTTP
+     * basic authentication information. The callable should have the following signature:
      *
      * ```php
      * static function (
@@ -84,10 +83,8 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
      * while the password information will be ignored.
      * The {@see IdentityWithTokenRepositoryInterface::findIdentityByToken()}
      * method will be called to authenticate an identity.
-     *
-     * @param TAuthenticationCallback $authenticationCallback
      */
-    public function withAuthenticationCallback(callable $authenticationCallback): self
+    public function withAuthenticationCallback(callable $authenticationCallback): static
     {
         $new = clone $this;
         $new->authenticationCallback = $authenticationCallback;
@@ -96,10 +93,8 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
 
     /**
      * @param string $realm The HTTP authentication realm.
-     *
-     *
      */
-    public function withRealm(string $realm): self
+    public function withRealm(string $realm): static
     {
         $new = clone $this;
         $new->realm = $realm;
@@ -108,10 +103,8 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
 
     /**
      * @param string|null $type Identity token type
-     *
-     *
      */
-    public function withTokenType(?string $type): self
+    public function withTokenType(?string $type): static
     {
         $new = clone $this;
         $new->tokenType = $type;
@@ -121,9 +114,7 @@ final class HttpBasic implements AuthenticationMethodInterface, AuthenticatorWit
     /**
      * Obtains authentication credentials from request.
      *
-     * @return array ['username', 'password'] array.
-     *
-     * @return array{0: ?string, 1: ?string}
+     * @return array{0: ?string, 1: ?string} ['username', 'password'] array.
      */
     private function getAuthenticationCredentials(ServerRequestInterface $request): array
     {

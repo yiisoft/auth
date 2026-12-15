@@ -66,13 +66,12 @@
         }
     },
     "scripts": {
+        "test": "phpunit",
+        "test-watch": "phpunit-watcher watch",
         "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
-        "phpstan": "phpstan",
-        "psalm": "psalm --no-cache",
         "rector": "rector",
-        "test": "phpunit",
-        "test-watch": "phpunit-watcher watch"
+        "phpstan": "phpstan"
     },
     "config": {
         "sort-packages": true,
