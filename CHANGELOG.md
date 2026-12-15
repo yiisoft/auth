@@ -1,9 +1,9 @@
 # Yii Auth Change Log
 
-## 3.3.2 under development
+## 3.3.2 December 15, 2026
 
-- Enh #136: Add PHP 8.6 support (@dyaskur)
 - Chg #135: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #136: Add PHP 8.6 support (@dyaskur)
 
 ## 3.3.1 August 11, 2026
 
