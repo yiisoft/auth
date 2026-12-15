@@ -1,5 +1,9 @@
 # Yii Auth Change Log
 
+## 3.3.3 under development
+
+- no changes in this release.
+
 ## 3.3.2 December 15, 2026
 
 - Chg #135: Replace Psalm with PHPStan (@dyaskur, @vjik)
